@@ -1,24 +1,17 @@
 class Solution {
 public:
-    vector<int> toggleLightBulbs(vector<int> bulbs) {
-        sort(bulbs.begin(),bulbs.end());
+    vector<int> toggleLightBulbs(const vector<int>&bulbs) {
+        vector <int> counter(101,0);
         vector <int> ans;
-        int count=1;
-        for(int i=1;i<(int)bulbs.size();i++)
+        for(auto i:bulbs)
         {
-            if(bulbs[i-1]==bulbs[i])
-                {
-                    count++;
-                }
-            else
-            {
-                if(count%2==1)
-                    ans.push_back(bulbs[i-1]);
-                count=1;
-            }
+            counter[i]++;
         }
-        if(count%2==1)
-            ans.push_back(bulbs.back());
+        for(int i=1;i<=100;i++)
+        {
+            if(counter[i]%2==1)
+                ans.push_back(i);
+        }
         return ans;
     }
 };
