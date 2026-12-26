@@ -17,12 +17,12 @@ public:
 
         queue <TreeNode *> q;
         q.push(root);
-        vector <int> ans;
+        vector <int> rightView;
         
         while(!q.empty())
         {
-            int size=(int)q.size();
-            for(int i=0;i<size;i++)
+            int levelSize=(int)q.size();
+            for(int i=0;i<levelSize;i++)
             {
                 TreeNode* curr=q.front();
                 q.pop();
@@ -30,10 +30,10 @@ public:
                     q.push(curr->left);
                 if(curr->right)
                     q.push(curr->right);
-                if(i==size-1)
-                    ans.push_back(curr->val);
+                if(i==levelSize-1)
+                    rightView.push_back(curr->val);
             }
         }
-        return ans; 
+        return rightView; 
     }
 };
