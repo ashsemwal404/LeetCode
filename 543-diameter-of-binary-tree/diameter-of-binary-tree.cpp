@@ -10,22 +10,22 @@
  * };
  */
 class Solution {
-    int diameter(TreeNode * root, int &ans)
+    int diameter(TreeNode * root, int &maxDiameter)
     {
         if(!root)
             return 0;
 
-        int leftHeight=diameter(root->left,ans);
-        int rightHeight=diameter(root->right,ans);
+        int leftHeight=diameter(root->left,maxDiameter);
+        int rightHeight=diameter(root->right,maxDiameter);
         int maxHeight=max(leftHeight,rightHeight);
-        ans=max(ans,max(maxHeight,leftHeight+rightHeight));
+        maxDiameter=max(maxDiameter,leftHeight+rightHeight);
         return maxHeight+1;
 
     }
 public:
     int diameterOfBinaryTree(TreeNode* root) {
-        int ans=0;
-        diameter(root,ans);
-        return ans;
+        int maxDiameter=0;
+        diameter(root,maxDiameter);
+        return maxDiameter;
     }
 };
