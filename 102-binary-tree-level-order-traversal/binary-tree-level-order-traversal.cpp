@@ -17,9 +17,10 @@ public:
         vector <vector <int>> ans;
         queue <TreeNode *> q;
         q.push(root);
-        vector <int> levelWiseAns;
+        
         while(!q.empty())
         {
+            vector <int> levelWiseAns;
             int levelSize=(int)q.size();
             for(int i=0;i<levelSize;i++)
             {
@@ -32,7 +33,6 @@ public:
                     q.push(curr->right);    
             }
             ans.push_back(move(levelWiseAns));
-            levelWiseAns.clear();
         }
         return ans;
     }
