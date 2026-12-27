@@ -14,11 +14,11 @@ class Solution {
     {
         if(!root)
             return 0;
-        int leftD=depth(root->left,ans);
-        int rightD=depth(root->right,ans);
-        if(abs(leftD-rightD)>1)
+        int leftHeight=depth(root->left,ans);
+        int rightHeight=depth(root->right,ans);
+        if(abs(leftHeight-rightHeight)>1)
             ans= false;
-        return max(leftD,rightD)+1;
+        return max(leftHeight,rightHeight)+1;
     }
 public:
     bool isBalanced(TreeNode* root) {
