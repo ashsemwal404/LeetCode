@@ -12,6 +12,8 @@
 class Solution {
     int depth(TreeNode *root,bool & ans)
     {
+        if(!ans)
+            return 0;
         if(!root)
             return 0;
         int leftHeight=depth(root->left,ans);
