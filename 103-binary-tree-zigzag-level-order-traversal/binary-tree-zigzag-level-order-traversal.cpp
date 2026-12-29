@@ -39,7 +39,7 @@ public:
                reverse(level.begin(),level.end()); 
             }    
             reverseArray=!reverseArray;
-            ans.push_back(level);
+            ans.push_back(move(level));
         }
         return ans;
     }
