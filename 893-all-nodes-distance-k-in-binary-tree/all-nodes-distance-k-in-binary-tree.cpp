@@ -24,40 +24,40 @@ class Solution {
 
     }
 
-    pair<bool,int> find(TreeNode* root, TreeNode* target,int &k,vector <int>&ans)
+    int find(TreeNode* root, TreeNode* target,int &k,vector <int>&ans)
     {
        if(!root)
-            return {false,-1};
+            return -1;
         
         if(root->val==target->val)
         {
             addChildNode(target,k,ans);
-            return {true,1};
+            return 1;
         }
-        auto [left,leftDis]=find(root->left,target,k,ans);
-        auto [right,rightDis]=find(root->right,target,k,ans);
+        auto left=find(root->left,target,k,ans);
+        auto right=find(root->right,target,k,ans);
 
-        if(left)
+        if(left>0)
         {
-            if(leftDis==k)
+            if(left==k)
                 ans.push_back(root->val);
-            else if(leftDis<k)
+            else if(left<k)
             {    
-            addChildNode(root->right,k-leftDis-1,ans);
+            addChildNode(root->right,k-left-1,ans);
             }
-            return {true,leftDis+1};
+            return left+1;
         }
-        else if(right)
+        else if(right>0)
         {
-            if(rightDis==k)
+            if(right==k)
                 ans.push_back(root->val);
-            else if(rightDis<k)
+            else if(right<k)
             {    
-            addChildNode(root->left,k-rightDis-1,ans);
+            addChildNode(root->left,k-right-1,ans);
             }
-            return {true,rightDis+1};
+            return right+1;
         }
-        return {false,-1};
+        return -1;
     }    
 
 public:
