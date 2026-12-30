@@ -24,14 +24,16 @@ class Solution {
 
     }
 
-    pair<bool,int> find(TreeNode* root, TreeNode* target,int k,vector <int>&ans)
+    pair<bool,int> find(TreeNode* root, TreeNode* target,int &k,vector <int>&ans)
     {
        if(!root)
             return {false,-1};
         
         if(root->val==target->val)
+        {
+            addChildNode(target,k,ans);
             return {true,1};
-        
+        }
         auto [left,leftDis]=find(root->left,target,k,ans);
         auto [right,rightDis]=find(root->right,target,k,ans);
 
@@ -61,7 +63,7 @@ class Solution {
 public:
     vector<int> distanceK(TreeNode* root, TreeNode* target, int k) {
         vector <int> ans;
-        addChildNode(target,k,ans);
+        
         find(root,target,k,ans);
         return ans;
     }
