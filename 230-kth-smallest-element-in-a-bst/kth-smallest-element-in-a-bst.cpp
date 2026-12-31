@@ -10,20 +10,23 @@
  * };
  */
 class Solution {
-    void inorder(TreeNode * root,vector <int> &inorderArr)
+    void inorder(TreeNode * root,int k,vector <int> &inorderArr)
     {
+        if(inorderArr.size()==k)
+            return;
         if(!root)
         {
             return;
         }
-        inorder(root->left,inorderArr);
+        inorder(root->left,k,inorderArr);
         inorderArr.push_back(root->val);
-        inorder(root->right,inorderArr);
+        
+        inorder(root->right,k,inorderArr);
     }
 public:
     int kthSmallest(TreeNode* root, int k) {
         vector <int> inorderArr;
-        inorder(root,inorderArr);
+        inorder(root,k,inorderArr);
         return inorderArr[k-1];
 
     }
