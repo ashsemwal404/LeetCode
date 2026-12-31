@@ -12,15 +12,17 @@
 class Solution {
     void inorder(TreeNode * root,int k,vector <int> &inorderArr)
     {
-        if(inorderArr.size()==k)
-            return;
         if(!root)
         {
             return;
         }
+        
+        if(inorderArr.size()<k)
         inorder(root->left,k,inorderArr);
+        
         inorderArr.push_back(root->val);
         
+        if(inorderArr.size()<k)
         inorder(root->right,k,inorderArr);
     }
 public:
