@@ -14,32 +14,10 @@ public:
     TreeNode* insertIntoBST(TreeNode* root, int val) {
         if(!root)
             return new TreeNode(val);
-
-        TreeNode * temp=root;
-        while(root)
-        {
-            if(val<root->val)
-            {
-                if(root->left)
-                    root=root->left;
-                else
-                {
-                    root->left=new TreeNode(val);
-                    break;
-                }
-            }
-            else
-            {
-                if(root->right)
-                    root=root->right;
-                else
-                {
-                    root->right=new TreeNode(val);
-                    break;
-                }
-            }
-        }
-
-        return temp;
+        if(val<root->val)
+            root->left=insertIntoBST(root->left,val);
+        else
+            root->right=insertIntoBST(root->right,val);
+        return root;
     }
 };
