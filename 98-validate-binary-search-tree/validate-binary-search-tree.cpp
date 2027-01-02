@@ -10,24 +10,13 @@
  * };
  */
 class Solution {
-    bool isValid(TreeNode *root,const long &minValue,const long &maxValue)
-    {
-        if(!root)
-            return true;
-
-        if(minValue<=root->val and root->val<=maxValue)
-            {
-                bool left,right;
-                left=true;
-                right=true;
-                if(root->left)
-                    left=isValid(root->left,minValue,static_cast <long>(root->val)-1);
-                if(root->right)
-                    right=isValid(root->right,static_cast<long>(root->val)+1,maxValue);
-                return left && right;
-            }       
-        return false;
-    }
+    bool isValid(const TreeNode* node, long long low, long long high) {
+    if (!node) return true;
+    if (node->val <= low || node->val >= high) return false;
+    return isValid(node->left, low, node->val)
+        && isValid(node->right, node->val, high);
+}
+// call: isValid(root, LLONG_MIN, LLONG_MAX)
 public:
     bool isValidBST(TreeNode* root) {
         return isValid(root,LONG_MIN,LONG_MAX);
