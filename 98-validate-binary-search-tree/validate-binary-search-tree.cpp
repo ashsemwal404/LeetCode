@@ -10,15 +10,17 @@
  * };
  */
 class Solution {
-    bool isValid(const TreeNode* node, long long low, long long high) {
+    bool isValid(const TreeNode* node, const TreeNode* low, const TreeNode* high) {
     if (!node) return true;
-    if (node->val <= low || node->val >= high) return false;
-    return isValid(node->left, low, node->val)
-        && isValid(node->right, node->val, high);
+    if (low && node->val <= low->val) return false;
+    if (high && node->val >= high->val) return false;
+    return isValid(node->left, low, node)
+        && isValid(node->right, node, high);
 }
+// call: isValid(root, nullptr, nullptr)
 // call: isValid(root, LLONG_MIN, LLONG_MAX)
 public:
     bool isValidBST(TreeNode* root) {
-        return isValid(root,LONG_MIN,LONG_MAX);
+        return isValid(root,nullptr,nullptr);
     }
 };
